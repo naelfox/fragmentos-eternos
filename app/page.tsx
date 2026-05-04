@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import PageContainer from "@/components/PageContainer";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-between rounded-3xl border border-black/10 bg-white px-8 py-16 shadow-sm dark:border-white/10 dark:bg-zinc-950 sm:items-start sm:px-16 sm:py-24">
+    <PageContainer className="items-center justify-between">
       <Image
         src="/logo.png"
         alt="Fragmentos Eternos"
@@ -66,6 +67,6 @@ export default function Home() {
           Documentation
         </a>
       </div>
-    </main>
+    </PageContainer>
   );
 }

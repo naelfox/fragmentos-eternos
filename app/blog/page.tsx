@@ -1,11 +1,12 @@
 import { getPosts } from '@/lib/posts'
 import Link from 'next/link'
+import PageContainer from '@/components/PageContainer'
 
 export default async function BlogPage() {
     const posts = await getPosts()
 
     return (
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 py-8">
+        <PageContainer className="gap-8">
             <header className="flex items-center justify-between">
                 <h1 className="text-3xl font-semibold leading-tight text-black dark:text-zinc-50">Blog</h1>
                 <Link
@@ -24,12 +25,12 @@ export default async function BlogPage() {
                             href={`/blog/${post.slug}`}
                             className="rounded-xl border border-zinc-200 px-4 py-3 text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900"
                         >
-                            {post.slug}
+                            {post.title}
                         </Link>
                     ))}
                 </div>
             </section>
-        </main>
+        </PageContainer>
     )
 }
 
